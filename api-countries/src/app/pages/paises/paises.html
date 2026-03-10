@@ -1,3 +1,32 @@
-<h1>Consulta de Países</h1>
+<h1>🌍 Consulta de Países</h1>
 
+<input
+  type="text"
+  placeholder="Buscar país..."
+  [(ngModel)]="nomePais"
+/>
 
+<button (click)="buscar()">Buscar</button>
+
+<!-- Lista de países -->
+<div *ngIf="paises.length > 0">
+
+  <div *ngFor="let pais of paises" class="pais-card">
+
+    <img [src]="pais.flags.png" width="100" />
+
+    <h3>{{ pais.name.common }}</h3>
+
+    <p>População: {{ pais.population }}</p>
+
+    <a [routerLink]="['/details', pais.name.common]">
+      Ver detalhes
+    </a>
+
+  </div>
+
+</div>
+
+<div *ngIf="paises.length === 0 && nomePais">
+  <p>Nenhum país encontrado</p>
+</div>

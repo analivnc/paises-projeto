@@ -1,1 +1,13 @@
-<h1>Detalhes do país</h1>
+<div *ngIf="pais">
+
+  <h2>{{ pais.name.common }}</h2>
+
+  <img [src]="pais.flags.png" width="200">
+
+  <p>Capital: {{ pais.capital[0] }}</p>
+
+  <p>População: {{ pais.population }}</p>
+
+  <a routerLink="/">Voltar</a>
+
+</div>
